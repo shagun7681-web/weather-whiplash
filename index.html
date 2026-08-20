@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Weather Whiplash | Live Track Detector</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+
+      <div>
+        <h1>WEATHER<br><span>WHIPLASH</span></h1>
+        <p>LIVE TRACK CONDITION DETECTOR</p>
+      </div>
+    </div>
+
+    <nav>
+
+      <button class="nav active" onclick="showSection('dashboard')">
+        ◉ <span>Dashboard</span>
+      </button>
+
+      <button class="nav" onclick="showSection('live')">
+        ▷ <span>Live Feed</span>
+      </button>
+
+      <button class="nav" onclick="showSection('history')">
+        ⌁ <span>Track History</span>
+      </button>
+
+      <button class="nav" onclick="showSection('analytics')">
+        ▥ <span>Analytics</span>
+      </button>
+
+      <button class="nav" onclick="showSection('alerts')">
+        ♧ <span>Alerts</span>
+        <b>3</b>
+      </button>
+
+      <button class="nav" onclick="openTireAdvisor()">
+        ◉ <span>Tire Advisor</span>
+      </button>
+
+      <button class="nav" onclick="exportReport()">
+        ▤ <span>Reports</span>
+      </button>
+
+      <button class="nav" onclick="openSettings()">
+        ⚙ <span>Settings</span>
+      </button>
+
+    </nav>
+
+    <div class="session">
+
+      <label>SESSION INFO</label>
+
+      <h3>FP2 - Practice 2</h3>
+
+      <div>
+        <small>TIME REMAINING</small>
+        <strong id="countdown">00:35:24</strong>
+      </div>
+
+      <div>
+        <small>TRACK</small>
+        <strong>Monza Circuit</strong>
+      </div>
+
+      <div>
+        <small>TRACK LENGTH</small>
+        <strong>5.793 km</strong>
+      </div>
+
+    </div>
+
+    <div class="car">
+      🏎️
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- TOP BAR -->
+    <header>
+
+      <div class="track">
+
+        <span class="live-dot"></span>
+
+        <strong>LIVE</strong>
+
+        <select id="trackSelect">
+          <option>Autodromo Nazionale Monza, Italy</option>
+          <option>Silverstone Circuit, UK</option>
+          <option>Suzuka Circuit, Japan</option>
+          <option>Buddh International Circuit, India</option>
+        </select>
+
+      </div>
+
+      <div class="top-info">
+
+        <div class="weather">
+          🌧️
+          <strong id="topTemp">19°C</strong>
+          <small>Light Rain</small>
+        </div>
+
+        <div class="time">
+          <strong id="clock">10:24:35 AM</strong>
+          <small>20 Aug 2026</small>
+        </div>
+
+        <button onclick="openSettings()">⚙</button>
+
+      </div>
+
+    </header>
+
+
+    <!-- TITLE -->
+    <section class="heading">
+
+      <div>
+        <h2>Welcome back, Team!</h2>
+        <p>Real-time track condition monitoring and AI-powered insights</p>
+      </div>
+
+      <button class="red-button" onclick="exportReport()">
+        ⇩ Export Report
+      </button>
+
+    </section>
+
+
+    <!-- STAT CARDS -->
+    <section class="stats">
+
+      <div class="card stat">
+
+        <small>CURRENT CONDITION</small>
+
+        <h2 id="condition">WET</h2>
+
+        <p>Confidence:
+          <span id="confidence">93.6%</span>
+        </p>
+
+        <div class="big-icon">🌧️</div>
+
+      </div>
+
+
+      <div class="card stat">
+
+        <small>TRACK TEMPERATURE</small>
+
+        <h2 id="trackTemp">19.2°C</h2>
+
+        <p>Air:
+          <span id="airTemp">18.0°C</span>
+        </p>
+
+        <div class="big-icon green">♨</div>
+
+      </div>
+
+
+      <div class="card stat">
+
+        <small>HUMIDITY</small>
+
+        <h2 id="humidity">87%</h2>
+
+        <p>Dew Point:
+          <span id="dewPoint">16.2°C</span>
+        </p>
+
+        <div class="big-icon blue">💧</div>
+
+      </div>
+
+
+      <div class="card stat">
+
+        <small>RAIN INTENSITY</small>
+
+        <h2>
+          <span id="rain">2.4</span>
+          <em>mm/h</em>
+        </h2>
+
+        <p id="rainText">Light Rain</p>
+
+        <div class="big-icon">☔</div>
+
+      </div>
+
+    </section>
+
+
+    <!-- DASHBOARD GRID -->
+    <section class="dashboard">
+
+
+      <!-- LIVE FEED -->
+      <div class="card feed">
+
+        <div class="panel-title">
+
+          <h3>▣ LIVE TRACK FEED</h3>
+
+          <span>CAM 1 · VARIANTE ASCARI</span>
+
+        </div>
+
+        <div class="track-camera">
+
+          <div class="rain-animation"></div>
+
+          <div class="stands"></div>
+
+          <div class="road">
+
+            <div class="road-line"></div>
+
+          </div>
+
+          <div class="pirelli">
+            PIRELLI
+          </div>
+
+          <div class="camera-bottom">
+
+            <span>● LIVE</span>
+
+            <span id="frameTime">
+              10:24 AM
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- TREND -->
+      <div class="card trend">
+
+        <div class="panel-title">
+
+          <h3>⌁ CONDITION TREND</h3>
+
+          <select>
+            <option>Last 30 Minutes</option>
+            <option>Last 60 Minutes</option>
+          </select>
+
+        </div>
+
+        <div class="chart">
+          <canvas id="conditionChart"></canvas>
+        </div>
+
+        <div class="trend-labels">
+          <span class="dry">DRY</span>
+          →
+          <span class="damp">DAMP</span>
+          →
+          <span class="wet">WET</span>
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT SIDE -->
+      <div class="right">
+
+
+        <!-- AI RECOMMENDATION -->
+        <div class="card recommendation">
+
+          <div class="panel-title">
+            <h3>♨ AI RECOMMENDATION</h3>
+          </div>
+
+          <h2>
+            CONSIDER TIRE<br>
+            CHANGE SOON
+          </h2>
+
+          <div class="tire">◉</div>
+
+          <p>
+            Track conditions are getting worse.
+            Wet tires recommended for optimal grip
+            and safety.
+          </p>
+
+          <button class="red-button full"
+                  onclick="openTireAdvisor()">
+
+            View Tire Options →
+          </button>
+
+        </div>
+
+
+        <!-- ALERT -->
+        <div class="card alert">
+
+          <div class="panel-title">
+            <h3>♧ ACTIVE ALERTS</h3>
+          </div>
+
+          <div class="alert-content">
+
+            <div class="alert-icon">
+              ☔
+            </div>
+
+            <div>
+
+              <strong>
+                TRACK GETTING WETTER
+              </strong>
+
+              <small id="alertTime">
+                10:24 AM
+              </small>
+
+              <p>
+                Rain intensity increasing
+                in sector 2 and 3.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FORECAST -->
+        <div class="card forecast">
+
+          <div class="panel-title">
+            <h3>WEATHER FORECAST</h3>
+            <small>Next 60 Minutes</small>
+          </div>
+
+          <div class="forecast-list">
+
+            <div>
+              <small>Now</small>
+              <span>🌧️</span>
+              <b>19°C</b>
+            </div>
+
+            <div>
+              <small>+15m</small>
+              <span>🌧️</span>
+              <b>18°C</b>
+            </div>
+
+            <div>
+              <small>+30m</small>
+              <span>☁️</span>
+              <b>18°C</b>
+            </div>
+
+            <div>
+              <small>+45m</small>
+              <span>☁️</span>
+              <b>19°C</b>
+            </div>
+
+            <div>
+              <small>+60m</small>
+              <span>🌤️</span>
+              <b>20°C</b>
+            </div>
+
+          </div>
+
+          <p class="forecast-note">
+            ⓘ Rain expected to continue for the next 40 minutes.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RECENT DETECTIONS -->
+    <section class="card detections">
+
+      <div class="panel-title">
+
+        <h3>RECENT DETECTIONS</h3>
+
+        <small>
+          AI image classification · every frame
+        </small>
+
+      </div>
+
+      <div class="detection-grid">
+
+        <div class="detection">
+          <div class="thumb">
+            <span>10:24 AM</span>
+          </div>
+
+          <div>
+            <b class="wet-text">WET</b>
+            <small>93.6%</small>
+          </div>
+        </div>
+
+
+        <div class="detection">
+          <div class="thumb">
+            <span>10:22 AM</span>
+          </div>
+
+          <div>
+            <b class="wet-text">WET</b>
+            <small>91.2%</small>
+          </div>
+        </div>
+
+
+        <div class="detection">
+          <div class="thumb">
+            <span>10:20 AM</span>
+          </div>
+
+          <div>
+            <b class="damp-text">DAMP</b>
+            <small>72.1%</small>
+          </div>
+        </div>
+
+
+        <div class="detection">
+          <div class="thumb">
+            <span>10:18 AM</span>
+          </div>
+
+          <div>
+            <b class="damp-text">DAMP</b>
+            <small>68.3%</small>
+          </div>
+        </div>
+
+
+        <div class="detection">
+          <div class="thumb">
+            <span>10:16 AM</span>
+          </div>
+
+          <div>
+            <b class="dry-text">DRYING</b>
+            <small>64.7%</small>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- AI INSIGHT -->
+    <div class="ai-bar">
+
+      <span class="ai-badge">AI</span>
+
+      <span>
+        <b>AI INSIGHT:</b>
+        Track condition has deteriorated
+        <strong>2 levels</strong>
+        in the last 15 minutes.
+      </span>
+
+      <small>
+        Powered by AI · Weather Whiplash v1.0
+      </small>
+
+    </div>
+
+  </main>
+
+</div>
+
+
+<!-- TIRE MODAL -->
+<div class="modal" id="tireModal">
+
+  <div class="modal-box">
+
+    <button onclick="closeModal()">×</button>
+
+    <h2>AI Tire Advisor</h2>
+
+    <p>
+      Based on current track conditions and
+      increasing rain intensity:
+    </p>
+
+
+    <div class="tire-option recommended">
+
+      <div>
+        <b>INTERMEDIATE</b>
+        <small>
+          Best for damp → wet transition
+        </small>
+      </div>
+
+      <strong>RECOMMENDED</strong>
+
+    </div>
+
+
+    <div class="tire-option">
+
+      <div>
+        <b>FULL WET</b>
+        <small>
+          Best for heavy rain and standing water
+        </small>
+      </div>
+
+      <strong>MONITOR</strong>
+
+    </div>
+
+
+    <div class="tire-option">
+
+      <div>
+        <b>MEDIUM SLICK</b>
+        <small>
+          Only when drying trend returns
+        </small>
+      </div>
+
+      <strong>NOT ADVISED</strong>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
